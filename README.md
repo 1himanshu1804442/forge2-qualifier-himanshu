@@ -1,5 +1,7 @@
 # Forge 2 Qualifier: Kanban Board (Scaffold)
 
+[![CI](https://github.com/1himanshu1804442/forge2-qualifier-himanshu/actions/workflows/ci.yml/badge.svg)](https://github.com/1himanshu1804442/forge2-qualifier-himanshu/actions/workflows/ci.yml)
+
 This repository currently contains the **initial starter scaffold** for the Forge 2 Qualifier Kanban board project. No Kanban board models, controllers, API routes, or frontend board views have been implemented yet.
 
 ## What Is Currently in This Repository
