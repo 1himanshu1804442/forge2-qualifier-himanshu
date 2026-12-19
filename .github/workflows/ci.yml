@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+      - name: Lint PHP files
+        run: |
+          set -euo pipefail
+          found=0
+          while IFS= read -r -d '' file; do
+            found=1
+            php -l "$file"
+          done < <(find backend -name '*.php' ! -name '*.blade.php' ! -path 'backend/vendor/*' -print0)
+          if [ "$found" -eq 0 ]; then echo "No PHP files found."; exit 1; fi
+      - name: Validate JSON config files
+        run: |
+          php <<'EOF'
+          <?php
+          foreach (['openclaw.json', 'backend/composer.json', 'frontend/package.json'] as $file) {
+              $content = file_get_contents($file);
+              if ($content === false) { fwrite(STDERR, "Failed to read {$file}\n"); exit(1); }
+              json_decode($content, true, 512, JSON_THROW_ON_ERROR);
+              echo "Valid JSON: {$file}\n";
+          }
+          EOF
